@@ -323,7 +323,6 @@ class Exporter:
             doc.resolution(),
         )
 
-        sheet.setFileName(str(self.export_path))
         sheet.rootNode().setChildNodes([])  # Remove any default layers
 
         if debug:
@@ -347,6 +346,8 @@ class Exporter:
             size = ceil(sqrt(num_frames))
             self.columns = size
             self.rows = size
+
+        sheet.setFileName(str(f"{self.columns}x{self.rows}_{self.export_path.name}"))
 
         sheet.setWidth(self.columns * width)
         sheet.setHeight(self.rows * height)
