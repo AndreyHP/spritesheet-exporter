@@ -347,8 +347,16 @@ class Exporter:
             self.columns = size
             self.rows = size
 
-        sheet.setFileName(str(f"{self.columns}x{self.rows}_{self.export_path.name}"))
 
+        # Construct the new file name
+        new_filename = f"{self.columns}x{self.rows}_{self.export_path.name}"
+
+        # Attach the new file name to the original directory path
+        new_full_path = self.export_path.with_name(new_filename)
+
+        # Set the file name using the complete path
+        sheet.setFileName(str(new_full_path))
+        
         sheet.setWidth(self.columns * width)
         sheet.setHeight(self.rows * height)
 
