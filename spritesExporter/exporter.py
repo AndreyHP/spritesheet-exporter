@@ -245,8 +245,9 @@ class Exporter:
             if frames_dir is not None:
                 file_name = "".join(
                     [
-                        self.export_path.base_name,
+                        self.export_path.stem,
                         str(i).zfill(3),
+                        f"_{width}x{height}",
                         self.export_path.suffix,
                     ]
                 )
@@ -349,7 +350,7 @@ class Exporter:
 
 
         # Construct the new file name
-        new_filename = f"{self.columns}x{self.rows}_{self.export_path.name}"
+        new_filename = f"{self.columns}x{self.rows}_{self.export_path.stem}_{width}x{height}{self.export_path.suffix}"
 
         # Attach the new file name to the original directory path
         new_full_path = self.export_path.with_name(new_filename)
